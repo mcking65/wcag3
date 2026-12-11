@@ -194,6 +194,39 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					</ul>
 				</div>
 			</section>
+
+			
+			<section id="defining-user-agent-test-set">
+				<h3>Defining a user agent test set</h3>
+				<p>The definition of a user agent test set MUST:</p>
+				<ul>
+					<li>Specify the name and minimum version of each technology included.</li>
+					<li>Identify any necessary deviations from default configuration.</li>
+					<li>Document the languages and locales of target audiences.</li>
+					<li>Document the functional needs coverage of the test set</li>
+					<li>... more to be added ...</li>
+				</ul>
+
+				<div class="ednote">
+					<p>A separate understanding doc would need to cover things like:</p>
+					<ul>
+						<li>Types of AT and mappings to functional needs.</li>
+						<li>Suggestions for minimum AT coverage based on how different AT utilize AX APIs.</li>
+						<li>Authors are not responsible for regressions in AT</li>
+					</ul>
+				</div>
+			</section>
+
+			<section id="user-agent-supported-methods">
+				<h3>User agent supported methods</h3>
+				<p>For a method of implementing a content provision to be user agent supported, the method MUST meet the following requirements:</p>
+				<ol>
+					<li>The technical requirements that content authors MUST follow to correctly implement the method are clearly defined.</li>
+					<li>The method has a suite of test case implementations that covers allowed variations and boundary conditions.</li>
+					<li>The method has a test procedure that replicates expected normal behavior of actual users of a specified <a>user agent test set</a>.</li>
+					<li>Executing the test procedure for the test suite demonstrates that implementations of the method meet applicable requirements of the content provision.</li>
+				</ol>
+			</section>
 		</section>
 		
 		<section id="conformance" data-status="developing">
@@ -214,7 +247,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 				</ul>
 				<p>In addition, WCAG 3 provides Recommended Practices. Recommended Practices provide important guidance that often save time and improve accessibility. They might not always apply in every situation. Recommended Practices are not necessary to conform.</p>
 				<p>When evaluating conformance, you need to test clearly defined parts of your content — such as specific <a>pages</a>/<a>views</a>, or <a>processes</a>. This enables you to describe the parts that were tested and the result of the test for each part. This is the primary information you would need if you were going to make a valid conformance claim, which is a statement that meets a specific set of documentation requirements. Those requirements are defined in the next section , which is about reporting	.</p>
-				<p>When evaluating conformance, the evaluation MUST ensure the content works with a specific set of end user technologies, such as browsers or assistive technologies. WCAG 3 refers to the end user technology test sets used to evaluate conformance as <a>accessibility support sets</a>.</p>
+				<p>When evaluating conformance, the evaluation MUST ensure the content works with a specific set of end user technologies, such as browsers or assistive technologies. WCAG 3 refers to the end user technology test sets used to evaluate conformance as <a>user agent test sets</a>.</p>
 			</details>
 
 			<p>This section explains the types of provisions included in WCAG 3 content guidelines,  how provisions required for conformance are identified, and specifies the requirements that content must satisfy to conform to WCAG 3.</p>
@@ -268,11 +301,8 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 
 			<section id="conformance-requirements">
 				<h3>Conformance requirements</h3>
-				<p>For a specified <a>unit of content</a> to conform to WCAG 3, it MUST satisfy all core requirements using the same <a>accessibility support set</a> in one of the following ways:</p>
-				<ul>
-					<li>If the requirement was implemented using an accessibility supported method, an evaluation of the implementation with a sufficient testing technique MUST show the implementation is complete and successful.</li>
-					<li>If the requirement was not implemented using an accessibility supported method, an evaluation of the implementation with all relevant technologies in the accessibility support set MUST show the implementation is complete and successful.</li>
-				</ul>
+				<p>For a specified <a>unit of content</a> to conform to WCAG 3, the content MUST implement <a>user agent supported methods</a> that satisfy all core requirements.</p>
+
 				<div class="ednote">
 					<p>This update to WCAG 3 explores several significant changes to simplify and clarify the conformance model: </p>
 					<ul>
@@ -280,7 +310,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 						<li>It gives content authors more ways of scoping conformance evaluations and reports, which may include an optional conformance claim.</li>
 						<li>It moves the concept of leveling from conformance to reporting. To keep this clear, it uses the term "reporting tiers" to distinguish them from the previous "conformance levels".</li>
 						<li>Approaches to reporting progress towards conformance and achievements beyond conformance are explored in the subsequent section on reporting.</li>
-						<li>It moves the definition and requirements for accessibility supported methods to a new technology support section. This enables the requirements for technology support to be explained in greater detail and simplifies how they are wrapped into the requirements for conformance .</li>
+						<li>It moves the definition and requirements for accessibility supported methods to a new testing section and replaces the term accessibility supported method with user agent supported method. This enables the requirements for technology support to be explained in greater detail and simplifies how they are wrapped into the requirements for conformance .</li>
 					</ul>
 				</div>
 			</section>
@@ -294,7 +324,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 					WCAG 3 does not require content authors to produce or use conformance reports in order to conform with WCAG 3.
 					However, if anyone generates a conformance report for any content to be used for any purpose, including to be used as a conformance claim, the report MUST meet the following requirements to be considered valid documentation of WCAG 3 conformance.
 				</p>
-				<p>A valid WCAG 3 conformance report MUST:
+				<p>A valid WCAG 3 conformance report MUST:</p>
 				<ol>
 					<li>Utilize a single type of <a>unit of analysis</a> for the <a>units of content</a> that are covered by the report.</li>
 					<li>Include a clear definition of the scope of the report that:
@@ -306,7 +336,7 @@ import GuidelinesRespec from "@/components/respec/GuidelinesRespec.astro";
 							<li>Includes a rationale for any exclusions.</li>
 						</ul>
 					</li>
-					<li>Document the <a>accessibility support set</a> for which conformance was evaluated.</li>
+					<li>Document the <a>user agent test set</a> for which conformance was evaluated.</li>
 					<li>Document the start and end dates of the evaluation process.</li>
 					<li>Document conforming content by either:
 						<ol>
